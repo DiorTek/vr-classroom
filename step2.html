@@ -1,0 +1,28 @@
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene>
+      <a-sky color="#BFE3F7"></a-sky>
+
+      <!-- Floor: 8 m x 8 m, centred 4 m in front of you -->
+      <a-plane position="0 0 -4" rotation="-90 0 0" width="8" height="8" color="#B98B5E"></a-plane>
+
+      <!-- Walls: back, left, right -->
+      <a-box position="0 1.5 -8" width="8" height="3" depth="0.1" color="#E8DCC6"></a-box>
+      <a-box position="-4 1.5 -4" width="0.1" height="3" depth="8" color="#E8DCC6"></a-box>
+      <a-box position="4 1.5 -4" width="0.1" height="3" depth="8" color="#E8DCC6"></a-box>
+
+      <!-- Whiteboard and window -->
+      <a-plane position="0 1.7 -7.94" width="3" height="1.4" color="#FFFFFF"></a-plane>
+      <a-plane position="-3.94 1.7 -4" rotation="0 90 0" width="2" height="1.2" color="#93C5FD"></a-plane>
+
+      <!-- Desks: 1.2 m wide, 0.75 m tall -->
+      <a-box position="-1.5 0.375 -3" width="1.2" height="0.75" depth="0.6" color="#7C5A3A"></a-box>
+      <a-box position="1.5 0.375 -3" width="1.2" height="0.75" depth="0.6" color="#7C5A3A"></a-box>
+      <a-box position="-1.5 0.375 -4.6" width="1.2" height="0.75" depth="0.6" color="#7C5A3A"></a-box>
+      <a-box position="1.5 0.375 -4.6" width="1.2" height="0.75" depth="0.6" color="#7C5A3A"></a-box>
+    </a-scene>
+  </body>
+</html>
