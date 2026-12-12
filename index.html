@@ -1,45 +1,465 @@
-<html>
-  <head>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Virtual Classroom</title>
+
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
-  </head>
-  <body>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .instructions {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.85);
+            color: white;
+            padding: 14px 18px;
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        .instructions h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .instructions p {
+            margin: 4px 0;
+            font-size: 12px;
+            color: #E2E8F0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation instructions -->
+    <div class="instructions">
+        <h3>Virtual Classroom</h3>
+        <p>W A S D - Move around</p>
+        <p>Mouse drag - Look around</p>
+        <p>Aim and click - Interact</p>
+    </div>
+
     <a-scene xr-mode-ui="XRMode: xr">
-      <a-sky color="#BFE3F7"></a-sky>
 
-      <!-- Floor: 8 m x 8 m, centred 4 m in front of you -->
-      <a-plane position="0 0 -4" rotation="-90 0 0" width="8" height="8" color="#B98B5E"></a-plane>
+        <!-- Environment -->
+        <a-sky color="#BFE3F7"></a-sky>
 
-      <!-- Walls: back, left, right -->
-      <a-box position="0 1.5 -8" width="8" height="3" depth="0.1" color="#E8DCC6"></a-box>
-      <a-box position="-4 1.5 -4" width="0.1" height="3" depth="8" color="#E8DCC6"></a-box>
-      <a-box position="4 1.5 -4" width="0.1" height="3" depth="8" color="#E8DCC6"></a-box>
+        <!-- Lighting -->
+        <a-light
+            type="ambient"
+            color="#FFFFFF"
+            intensity="0.8">
+        </a-light>
 
-      <!-- Whiteboard and window -->
-      <a-plane position="0 1.7 -7.94" width="3" height="1.4" color="#FFFFFF"></a-plane>
-      <a-plane position="-3.94 1.7 -4" rotation="0 90 0" width="2" height="1.2" color="#93C5FD"></a-plane>
+        <a-light
+            type="directional"
+            position="2 5 -3"
+            intensity="0.6">
+        </a-light>
 
-      <!-- Desks: 1.2 m wide, 0.75 m tall -->
-      <a-box position="-1.5 0.375 -3" width="1.2" height="0.75" depth="0.6" color="#7C5A3A"></a-box>
-      <a-box position="1.5 0.375 -3" width="1.2" height="0.75" depth="0.6" color="#7C5A3A"></a-box>
-      <a-box position="-1.5 0.375 -4.6" width="1.2" height="0.75" depth="0.6" color="#7C5A3A"></a-box>
-      <a-box position="1.5 0.375 -4.6" width="1.2" height="0.75" depth="0.6" color="#7C5A3A"></a-box>
+        <!-- Floor -->
+        <a-plane
+            position="0 0 -4"
+            rotation="-90 0 0"
+            width="8"
+            height="8"
+            color="#B8A38D">
+        </a-plane>
 
-      <!-- A model on the desk: it spins, and changes colour when you click it -->
-      <a-box id="model" position="1.5 1.05 -3" width="0.4" height="0.4" depth="0.4" color="#2563EB"
-             animation="property: rotation; to: 0 360 0; loop: true; dur: 8000; easing: linear"></a-box>
+        <!-- Ceiling -->
+        <a-box
+            position="0 3.05 -4"
+            width="8"
+            height="0.1"
+            depth="8"
+            color="#F1F5F9">
+        </a-box>
 
-      <!-- Your eyes: a camera at standing height, with a cursor in the middle of the view -->
-      <a-entity camera look-controls wasd-controls position="0 1.6 0">
-        <a-cursor color="#F97316"></a-cursor>
-      </a-entity>
+        <!-- Classroom walls -->
+        <a-box
+            position="0 1.5 -8"
+            width="8"
+            height="3"
+            depth="0.1"
+            color="#E8E4DA">
+        </a-box>
+
+        <a-box
+            position="-4 1.5 -4"
+            width="0.1"
+            height="3"
+            depth="8"
+            color="#E8E4DA">
+        </a-box>
+
+        <a-box
+            position="4 1.5 -4"
+            width="0.1"
+            height="3"
+            depth="8"
+            color="#E8E4DA">
+        </a-box>
+
+        <a-box
+            position="0 1.5 0"
+            width="8"
+            height="3"
+            depth="0.1"
+            color="#E8E4DA">
+        </a-box>
+
+        <!-- Whiteboard frame -->
+        <a-box
+            position="0 1.8 -7.90"
+            width="3.2"
+            height="1.6"
+            depth="0.08"
+            color="#64748B">
+        </a-box>
+
+        <!-- Whiteboard -->
+        <a-plane
+            position="0 1.8 -7.85"
+            width="3"
+            height="1.4"
+            color="#FFFFFF">
+        </a-plane>
+
+        <a-text
+            value="EMERGING TECHNOLOGIES"
+            position="0 2.2 -7.83"
+            align="center"
+            color="#1E293B"
+            width="3.5">
+        </a-text>
+
+        <a-text
+            value="Welcome to our VR Classroom"
+            position="0 1.8 -7.83"
+            align="center"
+            color="#475569"
+            width="3">
+        </a-text>
+
+        <!-- Window frame -->
+        <a-box
+            position="-3.91 1.8 -4"
+            width="0.1"
+            height="1.5"
+            depth="2.3"
+            color="#64748B">
+        </a-box>
+
+        <!-- Window glass -->
+        <a-plane
+            position="-3.84 1.8 -4"
+            rotation="0 90 0"
+            width="2.1"
+            height="1.3"
+            color="#93C5FD">
+        </a-plane>
+
+        <!-- Window dividers -->
+        <a-box
+            position="-3.81 1.8 -4"
+            width="0.04"
+            height="1.3"
+            depth="0.06"
+            color="#FFFFFF">
+        </a-box>
+
+        <a-box
+            position="-3.81 1.8 -4"
+            width="0.04"
+            height="0.06"
+            depth="2.1"
+            color="#FFFFFF">
+        </a-box>
+
+        <!-- Classroom door -->
+        <a-box
+            position="3.92 1.1 -1.2"
+            width="0.12"
+            height="2.2"
+            depth="1.1"
+            color="#475569">
+        </a-box>
+
+        <a-box
+            position="3.82 1.05 -1.2"
+            width="0.1"
+            height="2.1"
+            depth="0.95"
+            color="#8B5E3C">
+        </a-box>
+
+        <!-- Door handle -->
+        <a-sphere
+            position="3.72 1.05 -0.85"
+            radius="0.045"
+            color="#CBD5E1">
+        </a-sphere>
+
+        <!-- Teacher's table -->
+        <a-entity position="0 0 -6.6">
+
+            <a-box
+                position="0 0.8 0"
+                width="2"
+                height="0.12"
+                depth="0.8"
+                color="#946B45">
+            </a-box>
+
+            <a-box
+                position="-0.85 0.37 0"
+                width="0.12"
+                height="0.74"
+                depth="0.65"
+                color="#475569">
+            </a-box>
+
+            <a-box
+                position="0.85 0.37 0"
+                width="0.12"
+                height="0.74"
+                depth="0.65"
+                color="#475569">
+            </a-box>
+
+            <!-- Teacher's book -->
+            <a-box
+                position="-0.5 0.89 0"
+                width="0.35"
+                height="0.06"
+                depth="0.25"
+                color="#1D4ED8">
+            </a-box>
+
+        </a-entity>
+
+        <!-- Student furniture container -->
+        <a-entity id="student-furniture"></a-entity>
+
+        <!-- Interactive rotating cube -->
+        <a-box
+            id="model"
+            class="clickable"
+            position="1.5 1.02 -3"
+            width="0.4"
+            height="0.4"
+            depth="0.4"
+            color="#2563EB"
+            animation="property: rotation;
+                       to: 0 360 0;
+                       loop: true;
+                       dur: 8000;
+                       easing: linear">
+        </a-box>
+
+        <!-- Projector screen frame -->
+        <a-box
+            position="2.75 1.9 -7.90"
+            width="1.9"
+            height="1.4"
+            depth="0.08"
+            color="#334155">
+        </a-box>
+
+        <!-- Interactive projector screen -->
+        <a-plane
+            id="projector-screen"
+            class="clickable"
+            position="2.75 1.9 -7.84"
+            width="1.75"
+            height="1.25"
+            color="#1E293B">
+        </a-plane>
+
+        <a-text
+            id="projector-text"
+            position="2.75 1.9 -7.82"
+            value="Click to turn on"
+            align="center"
+            color="#FFFFFF"
+            width="1.8">
+        </a-text>
+
+        <!-- Ceiling lights -->
+        <a-box
+            position="-1.5 2.95 -4"
+            width="0.5"
+            height="0.06"
+            depth="2"
+            material="color: #FFFFFF;
+                      emissive: #FFFFFF;
+                      emissiveIntensity: 0.5">
+        </a-box>
+
+        <a-box
+            position="1.5 2.95 -4"
+            width="0.5"
+            height="0.06"
+            depth="2"
+            material="color: #FFFFFF;
+                      emissive: #FFFFFF;
+                      emissiveIntensity: 0.5">
+        </a-box>
+
+        <!-- Camera and navigation -->
+        <a-entity
+            camera
+            look-controls
+            wasd-controls="acceleration: 20"
+            position="0 1.6 -1">
+
+            <a-cursor
+                color="#F97316"
+                fuse="false"
+                raycaster="objects: .clickable">
+            </a-cursor>
+
+        </a-entity>
+
     </a-scene>
 
     <script>
-      const model = document.querySelector("#model");
-      model.addEventListener("click", () => {
-        const now = model.getAttribute("color");
-        model.setAttribute("color", now === "#2563EB" ? "#F97316" : "#2563EB");
-      });
+
+        // Create reusable student furniture
+        const furniture = document.querySelector("#student-furniture");
+
+        function createStudentDesk(x, z) {
+            const desk = document.createElement("a-entity");
+
+            desk.setAttribute("position", `${x} 0 ${z}`);
+
+            desk.innerHTML = `
+                <!-- Desktop -->
+                <a-box
+                    position="0 0.75 0"
+                    width="1.2"
+                    height="0.1"
+                    depth="0.6"
+                    color="#A67C52">
+                </a-box>
+
+                <!-- Desk legs -->
+                <a-box position="-0.5 0.35 -0.23"
+                    width="0.07" height="0.7" depth="0.07"
+                    color="#475569">
+                </a-box>
+
+                <a-box position="0.5 0.35 -0.23"
+                    width="0.07" height="0.7" depth="0.07"
+                    color="#475569">
+                </a-box>
+
+                <a-box position="-0.5 0.35 0.23"
+                    width="0.07" height="0.7" depth="0.07"
+                    color="#475569">
+                </a-box>
+
+                <a-box position="0.5 0.35 0.23"
+                    width="0.07" height="0.7" depth="0.07"
+                    color="#475569">
+                </a-box>
+
+                <!-- Chair seat -->
+                <a-box position="0 0.45 0.65"
+                    width="0.45" height="0.08" depth="0.45"
+                    color="#64748B">
+                </a-box>
+
+                <!-- Chair backrest -->
+                <a-box position="0 0.75 0.85"
+                    width="0.45" height="0.5" depth="0.08"
+                    color="#64748B">
+                </a-box>
+
+                <!-- Chair legs -->
+                <a-box position="-0.17 0.2 0.48"
+                    width="0.05" height="0.4" depth="0.05"
+                    color="#334155">
+                </a-box>
+
+                <a-box position="0.17 0.2 0.48"
+                    width="0.05" height="0.4" depth="0.05"
+                    color="#334155">
+                </a-box>
+
+                <a-box position="-0.17 0.2 0.82"
+                    width="0.05" height="0.4" depth="0.05"
+                    color="#334155">
+                </a-box>
+
+                <a-box position="0.17 0.2 0.82"
+                    width="0.05" height="0.4" depth="0.05"
+                    color="#334155">
+                </a-box>
+            `;
+
+            furniture.appendChild(desk);
+        }
+
+        // Generate four student desks and chairs
+        createStudentDesk(-1.5, -3);
+        createStudentDesk(1.5, -3);
+        createStudentDesk(-1.5, -4.6);
+        createStudentDesk(1.5, -4.6);
+
+        // Cube interaction
+        const model = document.querySelector("#model");
+
+        let cubeChanged = false;
+
+        model.addEventListener("click", () => {
+            cubeChanged = !cubeChanged;
+
+            model.setAttribute(
+                "color",
+                cubeChanged ? "#F97316" : "#2563EB"
+            );
+        });
+
+        // Projector interaction
+        const projector = document.querySelector("#projector-screen");
+        const projectorText = document.querySelector("#projector-text");
+
+        let projectorOn = false;
+
+        projector.addEventListener("click", () => {
+            projectorOn = !projectorOn;
+
+            projector.setAttribute(
+                "color",
+                projectorOn ? "#F8FAFC" : "#1E293B"
+            );
+
+            projectorText.setAttribute(
+                "color",
+                projectorOn ? "#1E293B" : "#FFFFFF"
+            );
+
+            projectorText.setAttribute(
+                "value",
+                projectorOn
+                    ? "VR AND AR\nEmerging Technologies"
+                    : "Click to turn on"
+            );
+        });
+
     </script>
-  </body>
+
+</body>
 </html>
